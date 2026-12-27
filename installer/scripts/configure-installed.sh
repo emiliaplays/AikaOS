@@ -71,8 +71,8 @@ EOF
 finalize)
     [[ $(cat /var/lib/aikaos/installation-state) == prepared ]]
     usermod --lock root
-    ! test -e /etc/sudoers.d/10-aika-live
-    ! test -e /etc/sddm.conf.d/10-aikaos.conf
+    [[ ! -e /etc/sudoers.d/10-aika-live ]]
+    [[ ! -e /etc/sddm.conf.d/10-aikaos.conf ]]
     test -s /boot/vmlinuz-linux
     test -s /boot/initramfs-linux.img
     test -s /boot/grub/grub.cfg
