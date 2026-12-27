@@ -10,6 +10,8 @@ out="$repo/out"
 for tool in mkarchiso arch-chroot mksquashfs grub-mkrescue grub-mkfont grub-script-check xorriso python3; do
     command -v "$tool" >/dev/null || { echo "Missing build tool: $tool" >&2; exit 1; }
 done
+# NTFS checkouts store symbolic links as text files, which breaks the live system.
+[[ -L "$repo/profile/airootfs/etc/systemd/system/default.target" ]] || { echo 'Symbolic links are missing from this checkout. Clone it on a Linux filesystem, see docs/BUILDING.md.' >&2; exit 1; }
 [[ ! -e "$work" ]] || { echo 'build/ already exists. Rename or remove your previous build deliberately.' >&2; exit 1; }
 python3 "$repo/scripts/validate.py"
 mkdir -p "$work/profile" "$work/intermediate" "$out"
