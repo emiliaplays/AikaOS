@@ -112,7 +112,7 @@ import sys
 repo, iso = Path(sys.argv[1]), Path(sys.argv[2])
 try:
     commit = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'], stderr=subprocess.DEVNULL, text=True).strip()
-except subprocess.CalledProcessError:
+except (subprocess.CalledProcessError, FileNotFoundError):
     commit = None
 manifest = {
     'version': '11.1', 'channel': sys.argv[3], 'architecture': 'x86_64',

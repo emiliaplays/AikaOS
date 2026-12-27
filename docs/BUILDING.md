@@ -9,7 +9,7 @@ Use a Linux filesystem for the checkout so symbolic links and executable modes a
 Install the build tools on the Arch build machine:
 
 ```sh
-sudo pacman -Syu --needed archiso grub xorriso squashfs-tools mtools dosfstools ttf-dejavu python
+sudo pacman -Syu --needed archiso grub xorriso squashfs-tools mtools dosfstools ttf-dejavu python git
 git clone https://github.com/emiliaplays/AikaOS.git
 cd AikaOS
 sudo bash scripts/build.sh
