@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later' 'GPL-2.0-or-later')
 depends=('kcoreaddons' 'kpmcore' 'libpwquality' 'polkit-qt6' 'python' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'yaml-cpp' 'rsync' 'squashfs-tools' 'parted' 'gptfdisk' 'dosfstools' 'e2fsprogs' 'efibootmgr' 'grub' 'mkinitcpio' 'os-prober' 'perl' 'xkeyboard-config')
 makedepends=('cmake' 'extra-cmake-modules' 'ninja' 'qt6-tools' 'qt6-translations')
 source=("calamares-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
-        'https://deb.debian.org/debian/pool/main/c/console-setup/console-setup_1.249.tar.xz'
+        'https://snapshot.debian.org/archive/debian/20260806T022234Z/pool/main/c/console-setup/console-setup_1.249.tar.xz'
         'respect-partition-label-palette.patch')
 sha256sums=('78784e6018097e4fe74cbd8f1530929626dcecfe303e14383bc8c074feb34eec'
             '2042e268b085ad900f2f9863715d67fadb95b8994554f10d407fc14f224b73ae'

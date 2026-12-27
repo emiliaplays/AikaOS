@@ -17,6 +17,6 @@ Upstream source references:
 - GNU GRUB: https://www.gnu.org/software/grub/
 - Fastfetch: https://github.com/fastfetch-cli/fastfetch
 - Calamares 3.4.3 source: https://codeberg.org/Calamares/calamares/archive/v3.4.3.tar.gz
-- console-setup 1.249 source: https://deb.debian.org/debian/pool/main/c/console-setup/console-setup_1.249.tar.xz
+- console-setup 1.249 source: https://snapshot.debian.org/archive/debian/20260806T022234Z/pool/main/c/console-setup/console-setup_1.249.tar.xz
 
 The exact package inventory is supplied for locating the corresponding upstream versions. This repository contains the AikaOS profile and project sources; it is not a complete mirror of every bundled package's upstream source tree.
