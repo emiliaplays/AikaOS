@@ -14,8 +14,6 @@ done
 [[ -L "$repo/profile/airootfs/etc/systemd/system/default.target" ]] || { echo 'Symbolic links are missing from this checkout. Clone it on a Linux filesystem, see docs/BUILDING.md.' >&2; exit 1; }
 [[ ! -e "$work" ]] || { echo 'build/ already exists. Rename or remove your previous build deliberately.' >&2; exit 1; }
 python3 "$repo/scripts/validate.py"
-mkdir -p "$work/profile" "$work/intermediate" "$out"
-cp -a "$repo/profile/." "$work/profile/"
 installer=${AIKAOS_INSTALLER:-0}
 [[ $installer == 0 || $installer == 1 ]] || { echo 'AIKAOS_INSTALLER must be 0 or 1.' >&2; exit 1; }
 channel=${AIKAOS_CHANNEL:-development}
@@ -27,6 +25,10 @@ if [[ $installer == 1 ]]; then
     local_packages=("$out/localrepo/"calamares-*.pkg.tar.zst)
     ((${#local_packages[@]} == 1)) || { echo 'Build or download one Calamares package into out/localrepo/ first.' >&2; exit 1; }
     [[ $(pacman -Qp "${local_packages[0]}" | cut -d ' ' -f 1) == calamares ]] || { echo 'Unexpected local package.' >&2; exit 1; }
+fi
+mkdir -p "$work/profile" "$work/intermediate" "$out"
+cp -a "$repo/profile/." "$work/profile/"
+if [[ $installer == 1 ]]; then
     repo-add -q "$out/localrepo/aikaos-build.db.tar.gz" "${local_packages[@]}"
     python3 "$repo/scripts/prepare-installer-profile.py" --profile "$work/profile" --channel "$channel"
     # This repository contains only our locally built installer package. The
