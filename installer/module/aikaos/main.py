@@ -28,5 +28,12 @@ def run():
         '/bin/bash', '/usr/local/lib/aikaos/configure-installed.sh', phase,
     ])
     if rc:
-        return ('AikaOS configuration failed', f'The {phase} step exited with status {rc}.')
+        message = f'The {phase} step exited with status {rc}.'
+        try:
+            failed = (target / 'var/lib/aikaos/failed-step').read_text(errors='replace').strip()
+        except OSError:
+            failed = ''
+        if failed:
+            message += f' Failed at {failed[:300]}'
+        return ('AikaOS configuration failed', message)
     return None

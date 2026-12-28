@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Called in the mounted target chroot by the guarded AikaOS Calamares module.
 set -euo pipefail
+# Leave the failing step where the Calamares module can show it to the user.
+trap 'install -d -m 0755 /var/lib/aikaos; printf "line %s: %s\n" "$LINENO" "$BASH_COMMAND" > /var/lib/aikaos/failed-step' ERR
 [[ -f /usr/share/aikaos/os-release ]] || { echo 'AikaOS target identity is missing.' >&2; exit 1; }
 
 case ${1:-} in
