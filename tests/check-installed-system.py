@@ -56,6 +56,7 @@ checks['user_autolock_enabled'] = 'Autolock=true' in (Path(account.pw_dir) / '.c
 checks['no_build_repository'] = 'aikaos-build' not in Path('/etc/pacman.conf').read_text()
 checks['expected_services_enabled'] = all(command('systemctl', 'is-enabled', unit)['stdout'] == 'enabled' for unit in (
     'NetworkManager.service', 'systemd-resolved.service', 'systemd-timesyncd.service', 'sddm.service',
+    'bluetooth.service',
 ))
 checks['sshd_disabled'] = command('systemctl', 'is-enabled', 'sshd.service')['stdout'] == 'disabled'
 system_failed = command('systemctl', '--failed', '--plain', '--no-legend')
